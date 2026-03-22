@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+
+# Local working plan and generated autoresearch snapshots.
+program.md
+.autoresearch/
+
+# Local editor and environment noise.
+.direnv/
+.env
+.env.*

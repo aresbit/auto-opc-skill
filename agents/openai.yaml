@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto OPC Skill"
+  short_description: "Run a one-person company with Obsidian and loops"
+  default_prompt: "Use $auto-opc-skill to build a one-person-company operating system with Obsidian memory, MCP routing, and the local autoresearch loop."
