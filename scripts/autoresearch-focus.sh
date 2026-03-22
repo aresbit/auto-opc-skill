@@ -55,8 +55,8 @@ pick_focus() {
     return
   fi
 
-  if ! rg -q 'fetch-skill|transcript|ingestion|FxTwitter|wechat' \
-    imported-claude-skills/fetch-skill/SKILL.md references/fraser-cottrell-system.md 2>/dev/null; then
+  if ! rg -q 'transcript|ingestion|assistant files each item|meeting notes live under calls' \
+    SKILL.md references/fraser-cottrell-system.md assets/templates/call-note.md 2>/dev/null; then
     printf '%s\n' 'ingestion-automation'
     return
   fi
@@ -99,7 +99,7 @@ EOF
       cat <<'EOF'
 Focus area: ingestion automation
 Why now: fetch and transcript ingestion are the raw material for a durable operating memory, but the path is still only partially integrated.
-Suggested move: connect the imported fetch skill or a repeatable ingestion flow back into the main workflow.
+Suggested move: connect transcript intake and note-routing rules into a repeatable in-repo workflow.
 EOF
       ;;
     *)

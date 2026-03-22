@@ -67,8 +67,6 @@ add_if_file "scripts/autoresearch-decision.sh" 5
 add_if_rg 'revenue-foundation|pipeline-system|delivery-followup|ingestion-automation' "scripts/autoresearch-focus.sh" 10
 add_if_rg 'business-facing|pipeline|delivery-followup|loop-alignment' "scripts/autoresearch-next.sh" 10
 add_if_rg 'business-oriented metric' "scripts/autoresearch-decision.sh" 5
-
-add_if_dir "imported-claude-skills/fetch-skill" 5
-add_if_file "imported-claude-skills/fetch-skill/scripts/fetch.py" 5
+add_if_rg 'transcript|ingest|call|meeting' "references/fraser-cottrell-system.md" 5
 
 printf '%s\n' "$score"

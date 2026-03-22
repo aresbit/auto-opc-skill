@@ -298,23 +298,18 @@ print_status_json() {
 }
 
 plugin_inventory_block() {
-  imported_skill_count="0"
   template_count="0"
-  fetch_helpers="0"
-  if [ -d "imported-claude-skills" ]; then
-    imported_skill_count="$(find imported-claude-skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
-  fi
+  script_count="0"
   if [ -d "assets/templates" ]; then
     template_count="$(find assets/templates -maxdepth 1 -type f | wc -l | tr -d ' ')"
   fi
-  if [ -d "imported-claude-skills/fetch-skill/scripts" ]; then
-    fetch_helpers="$(find imported-claude-skills/fetch-skill/scripts -maxdepth 1 -type f | wc -l | tr -d ' ')"
+  if [ -d "scripts" ]; then
+    script_count="$(find scripts -maxdepth 1 -type f | wc -l | tr -d ' ')"
   fi
   cat <<EOF_PLUGINS
 Autoresearch operating assets:
-Imported skills: $imported_skill_count
 Vault templates: $template_count
-Fetch helpers: $fetch_helpers
+Loop scripts: $script_count
 EOF_PLUGINS
 }
 

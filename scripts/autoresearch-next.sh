@@ -138,8 +138,8 @@ touch_targets() {
       printf '%s\n' 'scripts/autoresearch-metric.sh'
       ;;
     ingestion-automation)
-      printf '%s\n' 'imported-claude-skills/fetch-skill/SKILL.md'
-      printf '%s\n' 'imported-claude-skills/fetch-skill/scripts/fetch.py'
+      printf '%s\n' 'SKILL.md'
+      printf '%s\n' 'assets/templates/call-note.md'
       printf '%s\n' 'references/fraser-cottrell-system.md'
       ;;
     *)

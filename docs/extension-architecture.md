@@ -6,7 +6,7 @@
 - `assets/templates/`: reusable vault templates
 - `references/`: supporting rationale and extracted source systems
 - `scripts/autoresearch-*.sh`: local self-improvement loop
-- `imported-claude-skills/fetch-skill/`: imported fetch capability for future ingestion work
+- `autoresearch/`: in-repo loop protocol and workflow definitions
 
 ## Design Intent
 

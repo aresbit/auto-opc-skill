@@ -1,25 +1,56 @@
-# Autoresearch Kit
+# Auto OPC Skill
 
-This directory is an exported copy of TED's local autoresearch tooling.
+`auto-opc-skill` is a local skill package for building a one-person-company operating system around markdown files, assistant memory, and an in-repo autoresearch loop.
 
-## Layout
+The repository combines three things:
 
-- `scripts/`: loop, status, metric, refresh, focus, decision and helper scripts
-- `autoresearch/`: protocol and workflow docs consumed by the scripts
+- a skill definition in `SKILL.md`
+- reusable vault templates in `assets/templates/`
+- a shell-based autoresearch loop in `scripts/` and `autoresearch/`
 
-## Default behavior
+## What The Project Does
 
-If you run the scripts directly from this kit, they analyze the sibling target repo
-pointed to by `AUTORESEARCH_ROOT_DIR`.
+The skill is designed for a solo operator who wants an assistant to:
+
+- read a durable business memory before acting
+- route notes, calls, actions, and decisions into stable markdown files
+- keep a canonical pipeline and client record
+- run a measured improvement loop against the business system itself
+
+This is not a generic note-taking kit. The target outcome is better revenue throughput, tighter follow-up, lower founder overhead, and a system that improves over time.
+
+## Repository Layout
+
+- `SKILL.md`: primary operating instructions for the skill
+- `assets/templates/`: templates for home, memory, pipeline, calls, actions, decisions, and session summaries
+- `autoresearch/`: protocol and workflow definitions for the loop
+- `scripts/`: status, next-step, metric, refresh, loop, and helper scripts
+- `references/`: source notes and design rationale
+- `program.md.template`: starter template for the business program document
+- `example-program.opc.md`: example of a filled-out program
+
+## Quick Start
+
+1. Create `program.md` from `program.md.template`.
+2. Review `SKILL.md` and adapt the templates in `assets/templates/` to the target business.
+3. Run `make validate`.
+4. Run `make smoke`.
+5. Inspect the current loop state with `sh scripts/autoresearch-status.sh`.
+6. Review the recommended next move with `sh scripts/autoresearch-next.sh`.
+7. Print the loop prompt with `sh scripts/autoresearch-loop.sh --print-prompt` before running a real iteration.
+
+## Running Against This Repo Or Another Repo
+
+By default, the scripts operate against the current repository root. You can also point them at another compatible project with `AUTORESEARCH_ROOT_DIR`.
 
 Example:
 
 ```bash
-AUTORESEARCH_ROOT_DIR=/path/to/your-project \
-  sh /home/ares/yyscode/ted/../autoresearch-kit/scripts/autoresearch-status.sh
+AUTORESEARCH_ROOT_DIR=/path/to/target-project \
+  sh /home/ares/yyscode/auto-opc-skill/scripts/autoresearch-status.sh
 ```
 
-## Useful environment variables
+## Useful Environment Variables
 
 - `AUTORESEARCH_ROOT_DIR`: target project root to analyze
 - `AUTORESEARCH_PROGRAM_FILE`: override the planning document path
@@ -31,10 +62,12 @@ AUTORESEARCH_ROOT_DIR=/path/to/your-project \
 - `AUTORESEARCH_UI_DESIGN_FILE`: override the UI design doc path
 - `AUTORESEARCH_README_FILE`: override the repo README path
 
-## Bootstrap suggestion
+## Core Commands
 
-1. Copy or write a project-specific `program.md`
-2. Ensure the target project has a working `make` and ideally `make smoke`
-3. Run `autoresearch-status.sh` first
-4. Run `autoresearch-refresh.sh` to materialize snapshots
-5. Run `autoresearch-loop.sh --print-prompt` before enabling a real loop
+```bash
+make validate
+make smoke
+make autoresearch-status
+make autoresearch-next
+sh scripts/autoresearch-loop.sh --print-prompt
+```

@@ -27,7 +27,7 @@ smoke: validate
 	@test -f references/opc-autoresearch.md       || (printf 'MISS references/opc-autoresearch.md\n'       && false)
 	@test -f assets/templates/memory.md           || (printf 'MISS assets/templates/memory.md\n'           && false)
 	@test -f assets/templates/pipeline.md         || (printf 'MISS assets/templates/pipeline.md\n'         && false)
-	@test -d imported-claude-skills/fetch-skill   || (printf 'MISS imported-claude-skills/fetch-skill\n'   && false)
+	@test -f references/fraser-cottrell-system.md || (printf 'MISS references/fraser-cottrell-system.md\n' && false)
 	@printf 'smoke: all checks passed\n'
 
 # ── skill install ──────────────────────────────────────────────────────────────

@@ -25,5 +25,5 @@ cap_line ops   "action and decision routing" 'Action Tracker|Decision Log|Routin
   SKILL.md assets/templates/action-tracker.md assets/templates/decision-log.md assets/templates/call-note.md
 cap_line loop  "autoresearch loop alignment" 'business-facing|one-person-company|revenue|founder leverage' \
   autoresearch/protocol.md autoresearch/workflows.md scripts/autoresearch-metric.sh
-cap_line fetch "content ingestion path" 'fetch-skill|FxTwitter|Jina|wechat|Unified content fetcher' \
-  imported-claude-skills/fetch-skill/SKILL.md imported-claude-skills/fetch-skill/scripts/fetch.py
+cap_line ingest "content ingestion path" 'transcript|ingest|call|meeting|assistant files each item' \
+  SKILL.md references/fraser-cottrell-system.md assets/templates/call-note.md
