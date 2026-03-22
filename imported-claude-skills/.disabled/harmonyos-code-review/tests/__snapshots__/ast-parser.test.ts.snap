@@ -1,3 +1,0 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
-
-exports[`calculateComplexity 应该计算代码复杂度 1`] = `10`;
